@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": "60ca18ad-1ad9-4cc9-946f-b9a81712a64f",
+      "email": "",
+      "password": "$2b$10$Eq5IkH9YhEh32/vDKNfhVOqYIiWXGH6gT6vPX7et5qNWHftxi3Hx2",
+      "trialEndsAt": 1769796094128,
+      "isPaid": false
+    },
+    {
+      "id": "c2e83c54-e82a-466a-ae96-8ee23e2b5ac4",
+      "email": "asda",
+      "password": "$2b$10$k22dZXBjw24/zBZkJrGKoeQH7bX4Xo0luhN2m9esp35EyCc/YC7q6",
+      "trialEndsAt": 1769796098310,
+      "isPaid": false
+    },
+    {
+      "id": "ba834699-4d78-4e12-828b-c6063e6c5f1a",
+      "email": "asdas",
+      "password": "$2b$10$f7bkYWintBOvGFFqZCT/ee8YseeQ91u9rydgNUWLlgnHEtWsJjUaq",
+      "trialEndsAt": 1769798513840,
+      "isPaid": false
+    }
+  ]
+}
