@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { Low } from "lowdb";
 import { JSONFile } from "lowdb/node";
@@ -10,11 +10,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// DB
 const adapter = new JSONFile("db.json");
 const defaultData = { users: [] };
 const db = new Low(adapter, defaultData);
 
 await db.read();
+db.data ||= defaultData;
 await db.write();
 
 const JWT_SECRET = "crm_super_secret_key";
@@ -62,7 +64,7 @@ app.post("/login", async (req, res) => {
   res.json({ token });
 });
 
-// STATUS (TRIAL + PAYMENT)
+// STATUS
 app.get("/status", (req, res) => {
   const token = req.headers.authorization;
 
@@ -86,7 +88,7 @@ app.get("/status", (req, res) => {
 });
 
 // PAYMENT (SIMULATION)
-app.post("/pay", (req, res) => {
+app.post("/pay", async (req, res) => {
   const token = req.headers.authorization;
 
   try {
@@ -94,7 +96,7 @@ app.post("/pay", (req, res) => {
     const user = db.data.users.find(u => u.id === decoded.id);
 
     user.isPaid = true;
-    db.write();
+    await db.write();
 
     res.json({ message: "Payment successful" });
   } catch {
@@ -103,8 +105,6 @@ app.post("/pay", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
   console.log("Server running on port " + PORT);
 });
-
